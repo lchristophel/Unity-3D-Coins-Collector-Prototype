@@ -28,7 +28,7 @@ public class Game : MonoBehaviour
         for(int i = coins.Count - 1; i >= 0; i--)
         {
             GameObject coin = coins[i];
-            if(Vector3.Distance(coin.transform.position, transform.position) < Range)
+            if(Vector3.Distance(coin.transform.position, transform.position) < range)
             {
                 coin.transform.position = Vector3.MoveTowards(coin.transform.position, transform.position, pullSpeed * Time.deltaTime);
                 if(Vector3.Distance(coin.transform.position, transform.position) <= 0.5f) 
