@@ -1,7 +1,5 @@
 using UnityEngine;
-using System.Collection.Generic;
-
-
+using System.Collections.Generic;
 
 public class Game : MonoBehaviour
 {
