@@ -11,7 +11,7 @@ public class Game : MonoBehaviour
 
     void Start()
     {
-        foreach(GameObject coin in GameObject.FindGameObjectsWithTag("coin"))
+        foreach (GameObject coin in GameObject.FindGameObjectsWithTag("coin"))
         {
             coins.Add(coin);
         }
@@ -25,15 +25,15 @@ public class Game : MonoBehaviour
         Vector3 direction = new Vector3(horizontal, 0f, vertical);
         transform.Translate(direction * speed * Time.deltaTime);
 
-        for(int i = coins.Count - 1; i >= 0; i--)
+        for (int i = coins.Count - 1; i >= 0; i--)
         {
             GameObject coin = coins[i];
-            if(Vector3.Distance(coin.transform.position, transform.position) < range)
+            if (Vector3.Distance(coin.transform.position, transform.position) < range)
             {
                 coin.transform.position = Vector3.MoveTowards(coin.transform.position, transform.position, pullSpeed * Time.deltaTime);
-                if(Vector3.Distance(coin.transform.position, transform.position) <= 0.5f) 
+                if (Vector3.Distance(coin.transform.position, transform.position) <= 0.5f)
                 {
-                    count ++;
+                    count++;
                     Debug.Log("Coins : " + count);
                     Destroy(coin);
                     coins.RemoveAt(i);
