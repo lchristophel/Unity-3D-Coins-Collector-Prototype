@@ -19,4 +19,28 @@ public class Game : MonoBehaviour
         }
     }
 
+
+    void Update()
+    {
+        float horizontal = Input.GetAxisRaw("Horizontal");
+        float vertical = Input.GetAxisRaw("Vertical");
+        Vector3 direction = new Vector3(horizontal, 0f, vertical);
+        transform.Translate(direction * speed * Time.deltaTime);
+
+        for(int i = coins.Count - 1; i >= 0; i--)
+        {
+            GameObject coin = coins[i];
+            if(Vector3.Distance(coin.transform.position, transform.position) < Range)
+            {
+                coin.transform.position = Vector3.MoveTowards(coin.transform.position, transform.position, pullSpeed * Time.deltaTime);
+                if(Vector3.Distance(coin.transform.position, transform.position) <= 0.5f) 
+                {
+                    count ++;
+                    Debug.Log("Coins : " + count);
+                    Destroy(coin);
+                    coins.RemoveAt(i);
+                }
+            }
+        }
+    }
 }
